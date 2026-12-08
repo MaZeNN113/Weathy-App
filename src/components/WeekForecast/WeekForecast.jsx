@@ -1,7 +1,22 @@
-import dayjs from "dayjs";
-import './WeekForecast.css'
+import dayjs from 'dayjs';
+import './WeekForecast.css';
+import { useQuery } from '@tanstack/react-query';
+import { getWeatherImage } from '../../utils/getWeatherImage';
 
 function WeekForecast() {
+  const today = dayjs();
+
+  const { data } = useQuery({
+    queryKey: ['dayForecast'],
+    queryFn: () => {
+      return fetch(
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+      )
+        .then((res) => res.json())
+        .then((data) => data);
+    },
+  });
+
   return (
     <div className='week-forecast'>
       <p className='week-forecast-title'>7-DAY FORCAST</p>
@@ -11,17 +26,17 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].day.condition.code)}.png'
+            src={`images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].day.condition.code)}.png`}
             className='weather-image-forecast'
           />
           <div className='temp-description day-one-description'>
-            ${data.forecast.forecastday[0].day.condition.text}
+            ${data?.forecast.forecastday[0].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-one-degrees'>
-          <b>${Math.round(data.forecast.forecastday[0].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[0].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[0].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[0].day.mintemp_c)}°
         </div>
       </div>
 
@@ -32,17 +47,17 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[1].day.condition.code)}.png'
+            src={`images/weather_icons_${getWeatherImage(data?.forecast.forecastday[1].day.condition.code)}.png`}
             className='weather-image-forecast'
           />
           <div className='temp-description day-two-description'>
-            ${data.forecast.forecastday[1].day.condition.text}
+            ${data?.forecast.forecastday[1].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-two-degrees'>
-          <b>${Math.round(data.forecast.forecastday[1].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[1].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[1].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[1].day.mintemp_c)}°
         </div>
       </div>
 
@@ -53,17 +68,17 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[2].day.condition.code)}.png'
+            src={`images/weather_icons_${getWeatherImage(data?.forecast.forecastday[2].day.condition.code)}.png`}
             className='weather-image-forecast'
           />
           <div className='temp-description day-three-description'>
-            ${data.forecast.forecastday[2].day.condition.text}
+            ${data?.forecast.forecastday[2].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-three-degrees'>
-          <b>${Math.round(data.forecast.forecastday[2].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[2].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[2].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[2].day.mintemp_c)}°
         </div>
       </div>
 
@@ -74,38 +89,38 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[3].day.condition.code)}.png'
+            src={`images/weather_icons_${getWeatherImage(data?.forecast.forecastday[3].day.condition.code)}.png`}
             className='weather-image-forecast'
           />
           <div className='temp-description day-four-description'>
-            ${data.forecast.forecastday[3].day.condition.text}
+            ${data?.forecast.forecastday[3].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-four-degrees'>
-          <b>${Math.round(data.forecast.forecastday[3].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[3].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[3].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[3].day.mintemp_c)}°
         </div>
       </div>
 
-      <div className='week-forecast-card'>
+      {/* <div className='week-forecast-card'>
         <p className='week-day-title fifth-day'>
           ${today.add(4, 'day').format('ddd')}
         </p>
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[4].day.condition.code)}.png'
+            src='images/weather_icons_${getWeatherImage(data?.forecast.forecastday[4].day.condition.code)}.png'
             className='weather-image-forecast'
           />
           <div className='temp-description day-five-description'>
-            ${data.forecast.forecastday[4].day.condition.text}
+            ${data?.forecast.forecastday[4].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-five-degrees'>
-          <b>${Math.round(data.forecast.forecastday[4].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[4].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[4].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[4].day.mintemp_c)}°
         </div>
       </div>
 
@@ -116,17 +131,17 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[5].day.condition.code)}.png'
+            src='images/weather_icons_${getWeatherImage(data?.forecast.forecastday[5].day.condition.code)}.png'
             className='weather-image-forecast'
           />
           <div className='temp-description day-six-description'>
-            ${data.forecast.forecastday[5].day.condition.text}
+            ${data?.forecast.forecastday[5].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-six-degrees'>
-          <b>${Math.round(data.forecast.forecastday[5].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[5].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[5].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[5].day.mintemp_c)}°
         </div>
       </div>
 
@@ -137,19 +152,19 @@ function WeekForecast() {
 
         <div className='icon-description-container'>
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[6].day.condition.code)}.png'
+            src='images/weather_icons_${getWeatherImage(data?.forecast.forecastday[6].day.condition.code)}.png'
             className='weather-image-forecast'
           />
           <div className='temp-description day-seven-description'>
-            ${data.forecast.forecastday[6].day.condition.text}
+            ${data?.forecast.forecastday[6].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-seven-degrees'>
-          <b>${Math.round(data.forecast.forecastday[6].day.maxtemp_c)}</b>/$
-          {Math.round(data.forecast.forecastday[6].day.mintemp_c)}°
+          <b>${Math.round(data?.forecast.forecastday[6].day.maxtemp_c)}</b>/$
+          {Math.round(data?.forecast.forecastday[6].day.mintemp_c)}°
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import './Header.css';
 
 function Header() {
+  function handleCity(event) {
+    event.target.value;
+  }
+
   return (
     <header>
       <div className='left-section'>
@@ -13,7 +17,12 @@ function Header() {
 
       <div className='middle-section'>
         <div className='search-box-container'>
-          <input type='text' id='search-box' placeholder='Enter city' />
+          <input
+            type='text'
+            id='search-box'
+            placeholder='Enter city'
+            onChange={handleCity}
+          />
         </div>
       </div>
 

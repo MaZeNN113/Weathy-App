@@ -1,4 +1,17 @@
+import { useQuery } from "@tanstack/react-query";
+
 function WeatherInfo() {
+  const { data } = useQuery({
+    queryKey: ['dayForecast'],
+    queryFn: () => {
+      return fetch(
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+      )
+        .then((res) => res.json())
+        .then((data) => data);
+    },
+  });
+
   return (
     <div className='more-details'>
       <div className='air-conditions-title'>AIR CONDITIONS</div>
@@ -12,7 +25,7 @@ function WeatherInfo() {
               <div className='real-feel-title'>Real Feel</div>
 
               <div className='real-feel-content'>
-                ${Math.round(data.current.feelslike_c)}°
+                ${Math.round(data?.current.feelslike_c)}°
               </div>
             </div>
           </div>
@@ -25,7 +38,7 @@ function WeatherInfo() {
             <div className='wind-info-container'>
               <div className='wind-title'>Wind</div>
 
-              <div className='wind-content'>${data.current.wind_kph} km/h</div>
+              <div className='wind-content'>${data?.current.wind_kph} km/h</div>
             </div>
           </div>
         </div>
@@ -40,7 +53,7 @@ function WeatherInfo() {
               <div className='chance-of-rain-title'>Chance of rain</div>
 
               <div className='chance-of-rain-content'>
-                ${data.current.chance_of_rain}%
+                ${data?.current.chance_of_rain}%
               </div>
             </div>
           </div>
@@ -53,7 +66,7 @@ function WeatherInfo() {
             <div className='uv-index-info-container'>
               <div className='uv-index-title'>UV Index</div>
 
-              <div className='uv-index-content'>${data.current.uv}</div>
+              <div className='uv-index-content'>${data?.current.uv}</div>
             </div>
           </div>
         </div>

@@ -1,6 +1,19 @@
 import './DayForecast.css';
+import { useQuery } from '@tanstack/react-query';
+import { getWeatherImage } from '../../utils/getWeatherImage';
 
 function DayForecast() {
+  const { data } = useQuery({
+    queryKey: ['dayForecast'],
+    queryFn: () => {
+      return fetch(
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+      )
+        .then((res) => res.json())
+        .then((data) => data);
+    },
+  });
+
   return (
     <div className='day-forecast'>
       <div className='title'>Today's Forecast</div>
@@ -10,12 +23,12 @@ function DayForecast() {
           <p className='hour'>6:00 AM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[6].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[6].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp am6-temp'>
-            ${data.forecast.forecastday[0].hour[6].temp_c}°
+            ${data?.forecast.forecastday[0].hour[6].temp_c}°
           </div>
         </div>
 
@@ -23,12 +36,12 @@ function DayForecast() {
           <p className='hour'>9:00 AM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[9].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[9].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp am9-temp'>
-            ${data.forecast.forecastday[0].hour[9].temp_c}°
+            ${data?.forecast.forecastday[0].hour[9].temp_c}°
           </div>
         </div>
 
@@ -36,12 +49,12 @@ function DayForecast() {
           <p className='hour'>12:00 PM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[12].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[12].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp pm12-temp'>
-            ${data.forecast.forecastday[0].hour[12].temp_c}°
+            ${data?.forecast.forecastday[0].hour[12].temp_c}°
           </div>
         </div>
 
@@ -49,12 +62,12 @@ function DayForecast() {
           <p className='hour'>3:00 PM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[15].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[15].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp pm3-temp'>
-            ${data.forecast.forecastday[0].hour[15].temp_c}°
+            ${data?.forecast.forecastday[0].hour[15].temp_c}°
           </div>
         </div>
 
@@ -62,12 +75,12 @@ function DayForecast() {
           <p className='hour'>6:00 PM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[18].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[18].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp pm6-temp'>
-            ${data.forecast.forecastday[0].hour[18].temp_c}°
+            ${data?.forecast.forecastday[0].hour[18].temp_c}°
           </div>
         </div>
 
@@ -75,12 +88,12 @@ function DayForecast() {
           <p className='hour'>9:00 PM</p>
 
           <img
-            src='images/weather_icons_${getWeatherImage(data.forecast.forecastday[0].hour[21].condition.code)}.png'
+            src={`/images/weather_icons_${getWeatherImage(data?.forecast.forecastday[0].hour[21].condition.code)}.png`}
             className='weather-image-forecast'
           />
 
           <div className='temp pm9-temp'>
-            ${data.forecast.forecastday[0].hour[21].temp_c}°
+            ${data?.forecast.forecastday[0].hour[21].temp_c}°
           </div>
         </div>
       </div>
