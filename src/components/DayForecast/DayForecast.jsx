@@ -3,16 +3,20 @@ import { useQuery } from '@tanstack/react-query';
 import { getWeatherImage } from '../../utils/getWeatherImage';
 
 function DayForecast() {
-  const { data } = useQuery({
+  const { data, isError, isLoading } = useQuery({
     queryKey: ['dayForecast'],
     queryFn: () => {
       return fetch(
-        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=cairo&days=3&aqi=no&alerts=yes',
       )
         .then((res) => res.json())
         .then((data) => data);
     },
   });
+
+  if (isLoading) return <h1> Loading... </h1>;
+
+  if (isError) return <h1> Something wrong happend </h1>;
 
   return (
     <div className='day-forecast'>
@@ -28,7 +32,7 @@ function DayForecast() {
           />
 
           <div className='temp am6-temp'>
-            ${data?.forecast.forecastday[0].hour[6].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[6].temp_c)}°
           </div>
         </div>
 
@@ -41,7 +45,7 @@ function DayForecast() {
           />
 
           <div className='temp am9-temp'>
-            ${data?.forecast.forecastday[0].hour[9].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[9].temp_c)}°
           </div>
         </div>
 
@@ -54,7 +58,7 @@ function DayForecast() {
           />
 
           <div className='temp pm12-temp'>
-            ${data?.forecast.forecastday[0].hour[12].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[12].temp_c)}°
           </div>
         </div>
 
@@ -67,7 +71,7 @@ function DayForecast() {
           />
 
           <div className='temp pm3-temp'>
-            ${data?.forecast.forecastday[0].hour[15].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[15].temp_c)}°
           </div>
         </div>
 
@@ -80,7 +84,7 @@ function DayForecast() {
           />
 
           <div className='temp pm6-temp'>
-            ${data?.forecast.forecastday[0].hour[18].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[18].temp_c)}°
           </div>
         </div>
 
@@ -93,7 +97,7 @@ function DayForecast() {
           />
 
           <div className='temp pm9-temp'>
-            ${data?.forecast.forecastday[0].hour[21].temp_c}°
+            {Math.round(data?.forecast.forecastday[0].hour[21].temp_c)}°
           </div>
         </div>
       </div>

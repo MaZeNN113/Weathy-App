@@ -6,16 +6,20 @@ import { getWeatherImage } from '../../utils/getWeatherImage';
 function WeekForecast() {
   const today = dayjs();
 
-  const { data } = useQuery({
+  const { data, isError, isLoading } = useQuery({
     queryKey: ['dayForecast'],
     queryFn: () => {
       return fetch(
-        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=cairo&days=3&aqi=no&alerts=yes',
       )
         .then((res) => res.json())
         .then((data) => data);
     },
   });
+
+  if (isLoading) return <h1> Loading... </h1>
+  
+  if (isError) return <h1> Something wrong happend </h1>
 
   return (
     <div className='week-forecast'>
@@ -30,19 +34,19 @@ function WeekForecast() {
             className='weather-image-forecast'
           />
           <div className='temp-description day-one-description'>
-            ${data?.forecast.forecastday[0].day.condition.text}
+            {data?.forecast.forecastday[0].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-one-degrees'>
-          <b>${Math.round(data?.forecast.forecastday[0].day.maxtemp_c)}</b>/$
+          <b>{Math.round(data?.forecast.forecastday[0].day.maxtemp_c)}</b>/
           {Math.round(data?.forecast.forecastday[0].day.mintemp_c)}°
         </div>
       </div>
 
       <div className='week-forecast-card'>
         <p className='week-day-title second-day'>
-          ${today.add(1, 'day').format('ddd')}
+          {today.add(1, 'day').format('ddd')}
         </p>
 
         <div className='icon-description-container'>
@@ -51,19 +55,19 @@ function WeekForecast() {
             className='weather-image-forecast'
           />
           <div className='temp-description day-two-description'>
-            ${data?.forecast.forecastday[1].day.condition.text}
+            {data?.forecast.forecastday[1].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-two-degrees'>
-          <b>${Math.round(data?.forecast.forecastday[1].day.maxtemp_c)}</b>/$
+          <b>{Math.round(data?.forecast.forecastday[1].day.maxtemp_c)}</b>/
           {Math.round(data?.forecast.forecastday[1].day.mintemp_c)}°
         </div>
       </div>
 
       <div className='week-forecast-card'>
         <p className='week-day-title third-day'>
-          ${today.add(2, 'day').format('ddd')}
+          {today.add(2, 'day').format('ddd')}
         </p>
 
         <div className='icon-description-container'>
@@ -72,17 +76,17 @@ function WeekForecast() {
             className='weather-image-forecast'
           />
           <div className='temp-description day-three-description'>
-            ${data?.forecast.forecastday[2].day.condition.text}
+            {data?.forecast.forecastday[2].day.condition.text}
           </div>
         </div>
 
         <div className='degrees day-three-degrees'>
-          <b>${Math.round(data?.forecast.forecastday[2].day.maxtemp_c)}</b>/$
+          <b> {Math.round(data?.forecast.forecastday[2].day.maxtemp_c)}</b>/
           {Math.round(data?.forecast.forecastday[2].day.mintemp_c)}°
         </div>
       </div>
 
-      <div className='week-forecast-card'>
+      {/* <div className='week-forecast-card'>
         <p className='week-day-title fourth-day'>
           ${today.add(3, 'day').format('ddd')}
         </p>
@@ -101,7 +105,7 @@ function WeekForecast() {
           <b>${Math.round(data?.forecast.forecastday[3].day.maxtemp_c)}</b>/$
           {Math.round(data?.forecast.forecastday[3].day.mintemp_c)}°
         </div>
-      </div>
+      </div> */}
 
       {/* <div className='week-forecast-card'>
         <p className='week-day-title fifth-day'>

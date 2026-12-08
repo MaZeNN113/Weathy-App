@@ -3,16 +3,20 @@ import { useQuery } from '@tanstack/react-query';
 import { getWeatherImage } from '../../utils/getWeatherImage';
 
 function MainWeather() {
-  const { data } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['dayForecast'],
     queryFn: () => {
       return fetch(
-        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes',
+        'https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=cairo&days=3&aqi=no&alerts=yes',
       )
         .then((res) => res.json())
         .then((data) => data);
     },
   });
+
+  if (isLoading) return <h1> Loading... </h1>;
+  
+  if (isError) return <h1> Something wrong happend </h1>;
 
   return (
     <div className='main-weather'>
