@@ -46,24 +46,41 @@
 }
 
 @media (max-width: 768px) {
+  .week-forecast {
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
   .week-forecast-card {
     display: grid;
-    grid-template-columns: 20% 1fr 30%;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    margin-bottom: 14px;
   }
 
   .week-forecast-card .weather-image-forecast {
-    width: 80px;
+    width: 48px;
+    margin: 8px 0;
+    padding: 4px;
   }
 
   .week-day-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .temp-description {
-    font-size: 1.2rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1rem;
   }
 
   .degrees {
-    font-size: smaller;
+    margin-left: 0;
+    font-size: 1rem;
+    white-space: nowrap;
   }
 }

@@ -43,19 +43,35 @@
 }
 
 @media (max-width: 768px) {
+  .day-forecast {
+    padding: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
   .day-forecast .days-forecast-container {
-    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
   }
 
   .forecast-card {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex: 0 0 72px;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
   }
 
-  .forecast-card .hour,
+  .forecast-card .hour {
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+
   .forecast-card .weather-image-forecast {
-    flex: 1;
+    width: 56px;
+    margin: 14px 0;
+    padding: 4px;
   }
 }
