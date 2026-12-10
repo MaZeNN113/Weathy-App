@@ -8,10 +8,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 function App() {
   const client = new QueryClient();
-  const [cityName, setCityName] = useState('cairo');
+  const [cityName, setCityName] = useState('');
 
   function handleCity(event) {
-    if (cityName) setCityName(event.target.value);
+    setCityName(event.target.value);
   }
 
   return (

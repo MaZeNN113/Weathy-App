@@ -14,6 +14,8 @@ function DayForecast({ cityName }) {
     },
   });
 
+  if (!cityName) return <h1> Please add a city </h1>;
+
   if (isLoading) return <h1> Loading... </h1>;
 
   if (isError) return <h1> Something wrong happend </h1>;

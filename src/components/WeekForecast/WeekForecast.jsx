@@ -17,13 +17,15 @@ function WeekForecast({ cityName }) {
     },
   });
 
+  if (!cityName) return <h1> Please add a city </h1>;
+
   if (isLoading) return <h1> Loading... </h1>;
 
   if (isError) return <h1> Something wrong happend </h1>;
 
   return (
     <div className='week-forecast'>
-      <p className='week-forecast-title'>7-DAY FORCAST</p>
+      <p className='week-forecast-title'>3-DAY FORCAST</p>
 
       <div className='week-forecast-card'>
         <p className='week-day-title first-day'>Today</p>
