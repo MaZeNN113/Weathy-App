@@ -4,7 +4,7 @@ import { getWeatherImage } from '../../utils/getWeatherImage';
 
 function DayForecast({ cityName }) {
   const { data, isError, isLoading } = useQuery({
-    queryKey: ['dayForecast'],
+    queryKey: ['dayForecast', cityName],
     queryFn: () => {
       return fetch(
         `https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes`,

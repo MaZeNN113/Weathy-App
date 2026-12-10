@@ -1,6 +1,6 @@
 import './Header.css';
 
-function Header({ handleCity }) {
+function Header({ handleCity, cityName, getWeather }) {
   return (
     <header>
       <div className='left-section'>
@@ -18,6 +18,7 @@ function Header({ handleCity }) {
             id='search-box'
             placeholder='Enter city'
             onChange={handleCity}
+            onKeyDown={(event) => event.key === 'Enter' && getWeather(cityName)}
           />
         </div>
       </div>
