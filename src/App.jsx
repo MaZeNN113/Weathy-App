@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import DayForecast from './components/DayForecast/DayForecast';
 import Header from './components/Header/Header';
 import MainWeather from './components/MainWeather/MainWeather';
@@ -7,15 +8,24 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 function App() {
   const client = new QueryClient();
+  const [cityName, setCityName] = useState('');
+
+  function handleCity(event) {
+    if (!cityName) {
+      return <h1>Hello</h1>;
+    } else {
+      setCityName(event.target.value);
+    }
+  }
 
   return (
     <div class='weather-details'>
       <QueryClientProvider client={client}>
-        <Header />
-        <MainWeather />
-        <WeatherInfo />
-        <DayForecast />
-        <WeekForecast />
+        <Header handleCity={handleCity} />
+        <MainWeather cityName={cityName} />
+        <WeatherInfo cityName={cityName} />
+        <DayForecast cityName={cityName} />
+        <WeekForecast cityName={cityName} />
       </QueryClientProvider>
     </div>
   );

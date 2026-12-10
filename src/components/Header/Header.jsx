@@ -1,10 +1,6 @@
 import './Header.css';
 
-function Header() {
-  function handleCity(event) {
-    event.target.value;
-  }
-
+function Header({ handleCity }) {
   return (
     <header>
       <div className='left-section'>
