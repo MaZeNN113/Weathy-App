@@ -5,20 +5,32 @@ import { getWeatherImage } from '../../utils/getWeatherImage';
 function DayForecast({ cityName }) {
   const { data, isError, isLoading } = useQuery({
     queryKey: ['dayForecast', cityName],
-    queryFn: () => {
-      return fetch(
+    queryFn: async () => {
+      const response = await fetch(
         `https://api.weatherapi.com/v1/forecast.json?key=249085e15af34328ad0161221260511&q=${cityName}&days=3&aqi=no&alerts=yes`,
-      )
-        .then((res) => res.json())
-        .then((data) => data);
+      );
+      const result = await response.json();
+
+      if (result.error || !response.ok) {
+        throw new Error(result.error?.message || 'City could not be found');
+      }
+
+      return result;
     },
   });
 
-  if (!cityName) return <h1> Please add a city </h1>;
+  if (!cityName.trim()) {
+    return <h1> Please add a city </h1>;
+  }
 
-  if (isLoading) return <h1> Loading... </h1>;
+  if (isLoading) {
+    return <h1> Loading... </h1>;
+  }
 
-  if (isError) return <h1> Something wrong happend </h1>;
+  if (isError) {
+    return <h1> City is not found </h1>;
+  }
+
 
   return (
     <div className='day-forecast'>
